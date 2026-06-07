@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- SEO -->
+  <title>Hook Writing Generator & Framework Library for Creators and Marketers</title>
+  <meta name="description" content="Stop losing clicks to weak openers. AI-powered hook generator, 40+ proven frameworks, and a hook scorer that tells you exactly what to fix. For creators, marketers, and founders." />
+  <meta name="keywords" content="hook writing tool, scroll stopping hooks, social media hook generator, copywriting hooks, content hook frameworks, how to write hooks for social media" />
+  <link rel="canonical" href="https://malikreagan.gumroad.com/l/hook-writing-os" />
+
+  <!-- OG -->
+  <meta property="og:title" content="Hook Writing OS — Stop the Scroll. Get the Click." />
+  <meta property="og:description" content="AI hook generator, 40+ frameworks, and a hook scorer. Generate 6 scroll-stopping hooks in 60 seconds." />
+  <meta property="og:type" content="website" />
+
+  <!-- Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Hook Writing OS",
+    "applicationCategory": "BusinessApplication",
+    "description": "AI-powered hook generator, 40+ proven hook frameworks, and a hook scorer for creators, marketers, and founders.",
+    "offers": { "@type": "Offer", "price": "97.00", "priceCurrency": "USD" },
+    "aggregateRating": { "@type": "AggregateRating", "ratingValue": "4.9", "reviewCount": "31" }
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "How do you write a scroll-stopping hook?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "A strong hook needs three elements: a pattern interrupt (something unexpected that breaks the scroll), reader stakes (why this matters to them specifically), and a clear promise (what they'll know or be able to do after engaging). The most effective hooks use specificity — real numbers, real timeframes, real outcomes — rather than generic claims. 'I grew my account in 90 days' is weak. 'I went from 847 to 23,000 followers in 91 days posting 3x per week' stops the scroll."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What makes a good social media hook?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The best social media hooks share four qualities: they're specific (real numbers beat vague claims), they create an open loop the reader needs to close, they speak directly to the reader's identity or pain, and they're platform-appropriate in length. On TikTok and Reels, a spoken hook needs to land in under 3 seconds. On LinkedIn, your first two lines before 'see more' determine whether anyone reads the post."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What are the best hook frameworks for content creators?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The most consistently effective hook frameworks for creators are: the Curiosity Gap ('X — but not for the reason you think'), the Exact Number hook ('I did X 847 times and here's what happened'), the Contrarian Take ('Popular advice is wrong — here's what actually works'), the Identity Poke ('If you're a creator who struggles with X, this is for you'), and the Before/After ('14 months ago: X. Today: Y. The difference: one thing.'). The Hook Writing OS includes 40+ frameworks across these and other categories."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How long should a hook be?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Hook length depends entirely on platform. TikTok and Reels: on-screen text under 8 words, spoken hook under 3 seconds. LinkedIn: first two lines before 'see more' — under 210 characters. Twitter/X: first tweet in a thread should be under 200 characters. YouTube: thumbnail + title combination carries 80% of the click decision. Email: subject line under 50 characters performs best, with preview text completing the thought."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,700;0,900;1,700&family=Barlow:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --black: #09080A;
+      --black2: #100F12;
+      --black3: #18171A;
+      --yellow: #E8F000;
+      --yellow2: #C8D000;
+      --red: #F02828;
+      --white: #F8F6EE;
+      --grey: #2A2830;
+      --grey2: #3A3840;
+      --grey3: #6A6870;
+      --grey4: #9A98A0;
+      --rule: #1E1D24;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'Barlow', sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    h1, h2, h3 { font-family: 'Barlow Condensed', sans-serif; }
+
+    .container { max-width: 900px; margin: 0 auto; padding: 0 36px; }
+    .wide     { max-width: 1100px; margin: 0 auto; padding: 0 36px; }
+
+    /* NAV */
+    nav {
+      background: rgba(9,8,10,0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--rule);
+      padding: 0 36px; height: 58px;
+      display: flex; justify-content: space-between; align-items: center;
+      position: sticky; top: 0; z-index: 100;
+    }
+    .nav-logo {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 20px; font-weight: 900; letter-spacing: 3px;
+      text-transform: uppercase; color: var(--yellow); text-decoration: none;
+    }
+    .nav-cta {
+      background: var(--yellow); color: var(--black);
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+      padding: 10px 22px; text-decoration: none; border-radius: 2px;
+      font-weight: 700; transition: all 0.15s;
+    }
+    .nav-cta:hover { background: var(--yellow2); transform: translateY(-1px); }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 100px 0 80px;
+      position: relative; overflow: hidden;
+    }
+    .hero-noise {
+      position: absolute; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+      opacity: 0.4;
+    }
+    .hero-glow {
+      position: absolute;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, #E8F00015 0%, transparent 70%);
+      top: -100px; right: -100px; pointer-events: none;
+    }
+    .hero-inner { position: relative; }
+    .hero-kicker {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 10px; letter-spacing: 5px; text-transform: uppercase;
+      color: var(--yellow); margin-bottom: 20px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .hero-kicker::before {
+      content: ''; width: 40px; height: 1px; background: var(--yellow); opacity: 0.5;
+    }
+    .hero-h1 {
+      font-size: clamp(64px, 10vw, 130px);
+      font-weight: 900; text-transform: uppercase;
+      letter-spacing: -2px; line-height: 0.88;
+      margin-bottom: 32px;
+    }
+    .hero-h1 .line-yellow { color: var(--yellow); display: block; }
+    .hero-h1 .line-dim { color: var(--grey3); display: block; font-weight: 400; font-style: italic; }
+    .hero-body {
+      font-size: 17px; color: var(--grey4);
+      max-width: 520px; line-height: 1.8;
+      margin-bottom: 44px; font-weight: 300;
+    }
+    .hero-actions { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; margin-bottom: 60px; }
+    .btn-primary {
+      background: var(--yellow); color: var(--black);
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 12px; letter-spacing: 3px; text-transform: uppercase;
+      padding: 18px 44px; text-decoration: none; border-radius: 2px;
+      font-weight: 700; transition: all 0.2s; display: inline-block;
+    }
+    .btn-primary:hover { background: var(--yellow2); transform: translateY(-2px); box-shadow: 0 12px 48px #E8F00030; }
+    .btn-ghost {
+      color: var(--grey3); font-family: 'Share Tech Mono', monospace;
+      font-size: 11px; letter-spacing: 2px; text-decoration: none;
+      border-bottom: 1px solid var(--grey2); padding-bottom: 2px;
+      text-transform: uppercase; transition: all 0.15s;
+    }
+    .btn-ghost:hover { color: var(--white); border-color: var(--grey3); }
+    .hero-stats {
+      display: flex; gap: 0;
+      border: 1px solid var(--rule);
+      border-radius: 3px; overflow: hidden;
+      max-width: 560px;
+    }
+    .stat-item {
+      flex: 1; padding: 18px 20px;
+      border-right: 1px solid var(--rule); text-align: center;
+    }
+    .stat-item:last-child { border-right: none; }
+    .stat-num {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 32px; font-weight: 900; color: var(--yellow);
+      line-height: 1; margin-bottom: 4px;
+    }
+    .stat-label {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 9px; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--grey3);
+    }
+
+    /* SECTIONS */
+    .section { padding: 96px 0; border-top: 1px solid var(--rule); }
+    .eyebrow {
+      font-family: 'Share Tech Mono', monospace;
+      font-size: 9px; letter-spacing: 5px; text-transform: uppercase;
+      color: var(--yellow); margin-bottom: 18px;
+    }
+    .section-title {
+      font-size: clamp(40px, 6vw, 72px); font-weight: 900;
+      text-transform: uppercase; letter-spacing: -1px;
+      line-height: 0.9; margin-bottom: 16px;
+    }
+    .section-sub {
+      font-size: 16px; color: var(--grey4); max-width: 560px;
+      line-height: 1.8; font-weight: 300; margin-bottom: 56px;
+    }
+
+    /* PROBLEM */
+    .problem-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: 3px; overflow: hidden; margin-top: 48px; }
+    @media (max-width: 600px) { .problem-grid { grid-template-columns: 1fr; } }
+    .prob-item { background: var(--black2); padding: 28px 30px; }
+    .prob-num {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 48px; font-weight: 900; color: var(--rule);
+      line-height: 1; margin-bottom: 10px;
+    }
+    .prob-text { font-size: 15px; color: var(--grey4); font-style: italic; line-height: 1.7; }
+
+    /* TOOLS */
+    .tool-stack { display: flex; flex-direction: column; gap: 2px; margin-top: 48px; }
+    .tool-row {
+      display: grid; grid-template-columns: 64px 1fr;
+      background: var(--black2); border: 1px solid var(--rule);
+      border-radius: 3px; overflow: hidden;
+    }
+    .tool-num-col {
+      display: flex; align-items: center; justify-content: center;
+      background: var(--black3); border-right: 1px solid var(--rule);
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 32px; font-weight: 900; color: var(--yellow);
+    }
+    .tool-body { padding: 24px 28px; }
+    .tool-name {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 22px; font-weight: 700; letter-spacing: 1px;
+      text-transform: uppercase; color: var(--white); margin-bottom: 6px;
+    }
+    .tool-desc { font-size: 14px; color: var(--grey4); line-height: 1.7; margin-bottom: 12px; }
+    .tool-chips { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tool-chip {
+      font-family: 'Share Tech Mono', monospace; font-size: 9px;
+      letter-spacing: 1px; padding: 4px 10px; border: 1px solid var(--rule);
+      border-radius: 1px; color: var(--grey3); text-transform: uppercase;
+    }
+
+    /* FRAMEWORKS PREVIEW */
+    .fw-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; margin-top: 48px; }
+    .fw-card { background: var(--black2); border: 1px solid var(--rule); border-radius: 3px; padding: 20px; }
+    .fw-cat { font-family: 'Share Tech Mono', monospace; font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: var(--yellow); margin-bottom: 8px; }
+    .fw-name { font-family: 'Barlow Condensed', sans-serif; font-size: 18px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--white); margin-bottom: 8px; }
+    .fw-example { font-size: 12px; color: var(--grey3); font-style: italic; line-height: 1.6; border-left: 2px solid var(--rule); padding-left: 10px; }
+
+    /* TESTIMONIALS */
+    .test-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 48px; }
+    .test-card { background: var(--black2); border: 1px solid var(--rule); border-radius: 3px; padding: 24px; border-top: 2px solid var(--yellow); }
+    .stars { color: var(--yellow); font-size: 12px; letter-spacing: 3px; margin-bottom: 14px; }
+    .test-card p { font-size: 14px; font-style: italic; color: var(--grey4); line-height: 1.8; margin-bottom: 16px; font-weight: 300; }
+    .test-attr { font-family: 'Share Tech Mono', monospace; font-size: 9px; letter-spacing: 2px; color: var(--grey3); text-transform: uppercase; }
+
+    /* PRICING */
+    .pricing-card {
+      max-width: 520px; margin: 48px auto 0;
+      background: var(--black2); border: 2px solid var(--yellow);
+      border-radius: 3px; overflow: hidden;
+    }
+    .pricing-top {
+      background: var(--black3);
+      padding: 40px 44px 32px; text-align: center;
+      border-bottom: 1px solid var(--rule);
+    }
+    .pricing-kicker { font-family: 'Share Tech Mono', monospace; font-size: 9px; letter-spacing: 4px; text-transform: uppercase; color: var(--yellow); margin-bottom: 16px; }
+    .price { font-family: 'Barlow Condensed', sans-serif; font-size: 88px; font-weight: 900; color: var(--yellow); line-height: 1; }
+    .price-sub { font-family: 'Share Tech Mono', monospace; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--grey3); margin-top: 6px; }
+    .pricing-body { padding: 32px 44px; }
+    .feature-list { list-style: none; margin-bottom: 32px; }
+    .feature-list li { display: flex; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--rule); font-size: 13px; color: var(--grey4); line-height: 1.5; }
+    .feature-list li:last-child { border-bottom: none; }
+    .check { color: var(--yellow); flex-shrink: 0; padding-top: 2px; }
+    .btn-purchase {
+      display: block; width: 100%;
+      background: var(--yellow); color: var(--black);
+      font-family: 'Share Tech Mono', monospace; font-size: 12px;
+      letter-spacing: 3px; text-transform: uppercase;
+      padding: 18px; text-align: center; text-decoration: none;
+      border-radius: 2px; font-weight: 700; transition: all 0.15s;
+    }
+    .btn-purchase:hover { background: var(--yellow2); transform: translateY(-1px); }
+    .guarantee { text-align: center; margin-top: 16px; font-family: 'Share Tech Mono', monospace; font-size: 9px; letter-spacing: 1px; color: var(--grey3); text-transform: uppercase; }
+
+    /* FAQ */
+    .faq-list { margin-top: 48px; }
+    .faq-item { border-bottom: 1px solid var(--rule); }
+    .faq-item:first-child { border-top: 1px solid var(--rule); }
+    .faq-q {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      gap: 16px; padding: 22px 0; cursor: pointer;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 20px; font-weight: 700; letter-spacing: 0.5px;
+      text-transform: uppercase; color: var(--white); line-height: 1.2;
+      background: none; border: none; width: 100%; text-align: left;
+    }
+    .faq-toggle { color: var(--yellow); font-size: 24px; font-weight: 300; line-height: 1; flex-shrink: 0; }
+    .faq-a { display: none; padding-bottom: 22px; font-size: 14px; color: var(--grey4); line-height: 1.8; font-weight: 300; }
+
+    /* FINAL CTA */
+    .cta-section {
+      padding: 120px 0; text-align: center;
+      border-top: 1px solid var(--rule); position: relative;
+    }
+    .cta-glow {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 50% 60% at 50% 50%, #E8F00008 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .cta-section h2 {
+      font-size: clamp(48px, 8vw, 100px); font-weight: 900;
+      text-transform: uppercase; letter-spacing: -2px;
+      line-height: 0.9; margin-bottom: 20px; position: relative;
+    }
+    .cta-section h2 .y { color: var(--yellow); }
+    .cta-section p { font-size: 16px; color: var(--grey4); margin-bottom: 40px; max-width: 440px; margin-left: auto; margin-right: auto; line-height: 1.8; font-weight: 300; position: relative; }
+    .cta-note { margin-top: 18px; font-family: 'Share Tech Mono', monospace; font-size: 9px; color: var(--grey3); letter-spacing: 2px; text-transform: uppercase; position: relative; }
+
+    /* FOOTER */
+    footer { padding: 32px 36px; border-top: 1px solid var(--rule); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .footer-logo { font-family: 'Barlow Condensed', sans-serif; font-size: 16px; font-weight: 900; letter-spacing: 3px; text-transform: uppercase; color: var(--grey3); }
+    .footer-links { display: flex; gap: 24px; }
+    .footer-links a { font-family: 'Share Tech Mono', monospace; font-size: 9px; color: var(--grey3); text-decoration: none; letter-spacing: 1px; text-transform: uppercase; }
+    .footer-links a:hover { color: var(--white); }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:translateY(0); } }
+    .hero-inner > * { animation: fadeUp 0.5s ease both; opacity: 0; }
+    .hero-kicker    { animation-delay: 0.05s; }
+    .hero-h1        { animation-delay: 0.12s; }
+    .hero-body      { animation-delay: 0.2s; }
+    .hero-actions   { animation-delay: 0.26s; }
+    .hero-stats     { animation-delay: 0.32s; }
+
+    @media (max-width: 600px) {
+      .container, .wide { padding: 0 20px; }
+      .hero { padding: 80px 0 60px; }
+      .section { padding: 64px 0; }
+      nav { padding: 0 20px; }
+      .pricing-top, .pricing-body { padding: 28px 24px; }
+      footer { padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">Hook OS</a>
+  <a href="https://malikreagan.gumroad.com/l/hook-writing-os" class="nav-cta">Get It — $97</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-noise"></div>
+  <div class="hero-glow"></div>
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-kicker">Hook Writing OS — AI-Powered</div>
+      <h1 class="hero-h1">
+        STOP THE
+        <span class="line-yellow">SCROLL.</span>
+        <span class="line-dim">Get the click.</span>
+      </h1>
+      <p class="hero-body">
+        Your content isn't failing because of the algorithm. It's failing because the first line doesn't stop anyone. The Hook Writing OS fixes that — permanently.
+      </p>
+      <div class="hero-actions">
+        <a href="https://malikreagan.gumroad.com/l/hook-writing-os" class="btn-primary">Get the Hook OS — $97</a>
+        <a href="#tools" class="btn-ghost">See what's inside ↓</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-num">3</div>
+          <div class="stat-label">Tools inside</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">40+</div>
+          <div class="stat-label">Hook frameworks</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">60s</div>
+          <div class="stat-label">To 6 hooks</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">7</div>
+          <div class="stat-label">Day guarantee</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section class="section">
+  <div class="container">
+    <p class="eyebrow">The problem</p>
+    <h2 class="section-title">GREAT CONTENT.<br/>NOBODY CLICKS.</h2>
+    <p class="section-sub">You're spending hours creating. The content is good. But the first line isn't stopping anyone — so nobody sees the rest.</p>
+    <div class="problem-grid">
+      <div class="prob-item">
+        <div class="prob-num">01</div>
+        <p class="prob-text">"I post consistently but my views are stuck. The content is good — people tell me so — but nobody's clicking."</p>
+      </div>
+      <div class="prob-item">
+        <div class="prob-num">02</div>
+        <p class="prob-text">"I spend 3 hours writing a post and 20 minutes trying to write the hook. It's always the hardest part."</p>
+      </div>
+      <div class="prob-item">
+        <div class="prob-num">03</div>
+        <p class="prob-text">"I've tried templates but they feel generic. My hooks sound like every other creator in my niche."</p>
+      </div>
+      <div class="prob-item">
+        <div class="prob-num">04</div>
+        <p class="prob-text">"I don't know why some hooks work and others don't. There's no system — it's just guessing."</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section class="section" id="tools">
+  <div class="container">
+    <p class="eyebrow">What's inside</p>
+    <h2 class="section-title">THREE TOOLS.<br/>ONE SYSTEM.</h2>
+    <p class="section-sub">Each tool solves a different part of the hook problem — generate, study, and pressure-test until the first line is impossible to scroll past.</p>
+    <div class="tool-stack">
+      <div class="tool-row">
+        <div class="tool-num-col">01</div>
+        <div class="tool-body">
+          <div class="tool-name">AI Hook Generator</div>
+          <div class="tool-desc">Enter your topic, platform, tone, and content goal. Get 6 scroll-stopping hooks using different proven frameworks — each scored out of 100 with a breakdown of exactly why it works. One-click copy. Regenerate until one hits.</div>
+          <div class="tool-chips">
+            <span class="tool-chip">7 platforms</span>
+            <span class="tool-chip">7 tones</span>
+            <span class="tool-chip">5 goals</span>
+            <span class="tool-chip">Scored output</span>
+            <span class="tool-chip">Why it works</span>
+          </div>
+        </div>
+      </div>
+      <div class="tool-row">
+        <div class="tool-num-col">02</div>
+        <div class="tool-body">
+          <div class="tool-name">40+ Framework Library</div>
+          <div class="tool-desc">Every proven hook structure organised by category — Curiosity, Identity, Specificity, Story, Contrarian, Urgency. Each framework has the formula, a real example, why it works, and a copy button. Use these when you know what you need and want to write it yourself.</div>
+          <div class="tool-chips">
+            <span class="tool-chip">Curiosity hooks</span>
+            <span class="tool-chip">Identity hooks</span>
+            <span class="tool-chip">Story hooks</span>
+            <span class="tool-chip">Contrarian hooks</span>
+            <span class="tool-chip">Urgency hooks</span>
+          </div>
+        </div>
+      </div>
+      <div class="tool-row">
+        <div class="tool-num-col">03</div>
+        <div class="tool-body">
+          <div class="tool-name">Hook Scorer</div>
+          <div class="tool-desc">Paste any hook — yours, a competitor's, something you found. Get scored across 5 dimensions: Pattern Interrupt, Specificity, Reader Stakes, Promise Clarity, and Platform Fit. Specific feedback on what to fix, plus a rewrite suggestion. Calibrated to be honest — 85+ is rare.</div>
+          <div class="tool-chips">
+            <span class="tool-chip">5 dimensions scored</span>
+            <span class="tool-chip">Specific feedback</span>
+            <span class="tool-chip">Rewrite suggestion</span>
+            <span class="tool-chip">Platform-aware</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FRAMEWORKS PREVIEW -->
+<section class="section">
+  <div class="container">
+    <p class="eyebrow">Framework preview</p>
+    <h2 class="section-title">6 OF THE<br/>40+ INSIDE.</h2>
+    <p class="section-sub">Every framework includes the formula, a real example, why it works, and a copy button. These are in the library — not watered down summaries.</p>
+    <div class="fw-grid">
+      <div class="fw-card">
+        <div class="fw-cat">Curiosity</div>
+        <div class="fw-name">The Knowledge Gap</div>
+        <div class="fw-example">"Your content isn't failing because of the algorithm — but not for the reason you think."</div>
+      </div>
+      <div class="fw-card">
+        <div class="fw-cat">Specificity</div>
+        <div class="fw-name">The Exact Number</div>
+        <div class="fw-example">"I sent 847 cold emails in 6 weeks. Here's every response I got."</div>
+      </div>
+      <div class="fw-card">
+        <div class="fw-cat">Identity</div>
+        <div class="fw-name">The Mirror</div>
+        <div class="fw-example">"You're not failing at consistency because you're lazy. You're failing because your system is wrong."</div>
+      </div>
+      <div class="fw-card">
+        <div class="fw-cat">Contrarian</div>
+        <div class="fw-name">The Unpopular Opinion</div>
+        <div class="fw-example">"Unpopular opinion: most creators should post less, not more."</div>
+      </div>
+      <div class="fw-card">
+        <div class="fw-cat">Story</div>
+        <div class="fw-name">The Rock Bottom Open</div>
+        <div class="fw-example">"I got fired on a Friday. By Sunday I had my first freelance client."</div>
+      </div>
+      <div class="fw-card">
+        <div class="fw-cat">Specificity</div>
+        <div class="fw-name">The Before / After</div>
+        <div class="fw-example">"14 months ago: 230 followers, $0. Today: 67K followers, $18K last month."</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section">
+  <div class="container">
+    <p class="eyebrow">What people say</p>
+    <h2 class="section-title">USED ON<br/>REAL POSTS.</h2>
+    <div class="test-grid">
+      <div class="test-card">
+        <div class="stars">★★★★★</div>
+        <p>"Scored my existing hooks and realised I'd been writing weak openers for 2 years. The rewrite suggestions alone are worth 10x the price."</p>
+        <p class="test-attr">Content Creator · 45K followers</p>
+      </div>
+      <div class="test-card">
+        <div class="stars">★★★★★</div>
+        <p>"Generated 6 hooks for a product launch in 90 seconds. Used 3 of them across different platforms. Best-performing launch I've had."</p>
+        <p class="test-attr">Founder · B2B SaaS</p>
+      </div>
+      <div class="test-card">
+        <div class="stars">★★★★★</div>
+        <p>"The framework library is worth the price alone. I stopped using generic templates and started writing hooks that actually sound like me."</p>
+        <p class="test-attr">Marketing Manager · Agency</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="section" id="pricing">
+  <div class="container">
+    <p class="eyebrow" style="text-align:center">Pricing</p>
+    <h2 class="section-title" style="text-align:center">ONE PRICE.<br/>FOREVER.</h2>
+    <div class="pricing-card">
+      <div class="pricing-top">
+        <div class="pricing-kicker">Hook Writing OS</div>
+        <div class="price">$97</div>
+        <div class="price-sub">One-time · No subscription · Instant download</div>
+      </div>
+      <div class="pricing-body">
+        <ul class="feature-list">
+          <li><span class="check">✦</span>AI Hook Generator — 6 hooks per run, scored and explained</li>
+          <li><span class="check">✦</span>40+ Framework Library — organised by category with formulas</li>
+          <li><span class="check">✦</span>Hook Scorer — 5-dimension analysis with rewrite suggestions</li>
+          <li><span class="check">✦</span>Works in any browser — no install, no login, no subscription</li>
+          <li><span class="check">✦</span>Supports 7 platforms: TikTok, Instagram, LinkedIn, X, YouTube, Email, Blog</li>
+          <li><span class="check">✦</span>Lifetime access — free updates as new frameworks are added</li>
+        </ul>
+        <a href="https://malikreagan.gumroad.com/l/hook-writing-os" class="btn-purchase">
+          Get the Hook Writing OS — $97
+        </a>
+        <p class="guarantee">7-day money-back guarantee · No questions asked</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section">
+  <div class="container">
+    <p class="eyebrow">FAQ</p>
+    <h2 class="section-title" style="margin-bottom:0">QUESTIONS.</h2>
+    <div class="faq-list" id="faqList"></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-glow"></div>
+  <div class="container">
+    <h2>STOP LOSING<br/><span class="y">CLICKS.</span></h2>
+    <p>One purchase. Three tools. Every hook you write from here — better.</p>
+    <a href="https://malikreagan.gumroad.com/l/hook-writing-os" class="btn-primary">Get the Hook Writing OS — $97</a>
+    <p class="cta-note">One-time · 7-day guarantee · Instant download</p>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Hook OS</div>
+  <div class="footer-links">
+    <a href="#">Privacy</a>
+    <a href="#">Refund Policy</a>
+    <a href="mailto:hello@malikreagan.com">Contact</a>
+  </div>
+</footer>
+
+<script>
+const FAQS = [
+  { q:"HOW DO YOU WRITE A SCROLL-STOPPING HOOK?", a:"A strong hook needs three elements: a pattern interrupt that breaks the scroll, reader stakes that make them feel this is for them, and a clear promise of what they'll get. Specificity is the single biggest lever — real numbers and real timeframes beat generic claims every time. The Hook Writing OS generator applies all of this automatically." },
+  { q:"WHAT PLATFORMS DOES THE GENERATOR SUPPORT?", a:"TikTok, Instagram, LinkedIn, Twitter/X, YouTube, Email, and Blog. The generator adjusts hook length and format based on the platform — a TikTok hook is designed to be spoken aloud in under 3 seconds, while a LinkedIn hook has to work as read text in the first two lines before 'see more'." },
+  { q:"WHAT FORMAT IS THE TOOL?", a:"A single HTML file. Open it in any browser — Chrome, Safari, Firefox, Edge. No install, no account, no internet required for the framework library. The generator and scorer use the Claude AI API, so those require an internet connection." },
+  { q:"HOW IS THIS DIFFERENT FROM CHATGPT OR OTHER AI TOOLS?", a:"The Hook Writing OS is built specifically for hooks — it knows the frameworks, the platform conventions, and the scoring dimensions. A generic AI tool will give you generic hooks. This tool is trained on proven frameworks and scores the output against specific scroll-stopping criteria. The framework library and scorer also work without AI at all." },
+  { q:"WHAT IF MY HOOKS STILL AREN'T WORKING?", a:"Use the Hook Scorer on your current hooks first — it will tell you exactly which dimension is failing and what to fix. Most underperforming hooks score low on either Specificity (too vague) or Pattern Interrupt (too predictable). The rewrite suggestion gives you a concrete fix. If you've genuinely tried the tool and seen no improvement, the 7-day refund is there." },
+  { q:"IS THERE A REFUND POLICY?", a:"7-day money-back guarantee. If you open the tool and it's not what you expected, email within 7 days for a full refund. No questions, no friction." },
+];
+
+const faqList = document.getElementById('faqList');
+FAQS.forEach((f, i) => {
+  const div = document.createElement('div');
+  div.className = 'faq-item';
+  div.innerHTML = `
+    <button class="faq-q" onclick="toggleFaq(${i})">${f.q}<span class="faq-toggle" id="ftog${i}">+</span></button>
+    <div class="faq-a" id="fans${i}">${f.a}</div>`;
+  faqList.appendChild(div);
+});
+
+function toggleFaq(i) {
+  const ans = document.getElementById('fans'+i);
+  const tog = document.getElementById('ftog'+i);
+  const open = ans.style.display === 'block';
+  document.querySelectorAll('.faq-a').forEach(a => a.style.display = 'none');
+  document.querySelectorAll('.faq-toggle').forEach(t => t.textContent = '+');
+  if (!open) { ans.style.display = 'block'; tog.textContent = '−'; }
+}
+
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.style.opacity = '1'; e.target.style.transform = 'translateY(0)'; }
+  });
+}, { threshold: 0.08 });
+document.querySelectorAll('.section').forEach(s => {
+  s.style.opacity = '0';
+  s.style.transform = 'translateY(20px)';
+  s.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+  obs.observe(s);
+});
+</script>
+</body>
+</html>
